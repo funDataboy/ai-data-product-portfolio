@@ -1,0 +1,13 @@
+﻿data_status,demo_id,category,group,interest,response,experience,friction
+SYNTHETIC_DEMO,S001,品类A,群体甲,5,4,4,跨区限制
+SYNTHETIC_DEMO,S002,品类A,群体乙,4,5,4,核验复杂
+SYNTHETIC_DEMO,S003,品类A,群体甲,4,4,3,跨区限制
+SYNTHETIC_DEMO,S004,品类A,群体乙,5,5,4,无
+SYNTHETIC_DEMO,S005,品类B,群体甲,4,4,5,核验复杂
+SYNTHETIC_DEMO,S006,品类B,群体乙,3,4,4,信息不清
+SYNTHETIC_DEMO,S007,品类B,群体甲,5,3,4,核验复杂
+SYNTHETIC_DEMO,S008,品类B,群体乙,4,4,4,无
+SYNTHETIC_DEMO,S009,品类C,群体甲,3,2,3,信息不清
+SYNTHETIC_DEMO,S010,品类C,群体乙,2,3,4,跨区限制
+SYNTHETIC_DEMO,S011,品类C,群体甲,3,3,3,核验复杂
+SYNTHETIC_DEMO,S012,品类C,群体乙,2,2,3,无

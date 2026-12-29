@@ -1,0 +1,7 @@
+﻿data_status,channel,stage,shock,buffer,pass_through
+SYNTHETIC_DEMO,运输,即时,0.8,0.4,0.5
+SYNTHETIC_DEMO,包装,传导中,0.7,0.3,0.4
+SYNTHETIC_DEMO,纺织,传导中,0.6,0.4,0.5
+SYNTHETIC_DEMO,食品,待观察,0.5,0.2,0.6
+SYNTHETIC_DEMO,工业能源,传导中,0.7,0.5,0.3
+SYNTHETIC_DEMO,居民能源,待观察,0.4,0.6,0.3

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 330" role="img" aria-label="A | Skill demand processing">
+<rect width="1100" height="330" rx="18" fill="#f7faf9"/>
+<text x="30" y="42" font-family="Arial,sans-serif" font-size="23" font-weight="bold" fill="#18333e">A | Skill demand processing</text>
+<text x="30" y="67" font-family="Arial,sans-serif" font-size="14" fill="#55717a">Conceptual redraw; original implementation and parameters withheld.</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#71929a"/></marker></defs>
+<rect x="30" y="100" width="184" height="90" rx="11" fill="#ffffff" stroke="#cbdcda"/>
+<text x="122" y="135" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#18333e">Input</text>
+<text x="122" y="160" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#18333e">Text + tags</text>
+<path d="M214 145 H240" stroke="#71929a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="246" y="100" width="184" height="90" rx="11" fill="#ffffff" stroke="#cbdcda"/>
+<text x="338" y="135" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#18333e">Quality check</text>
+<text x="338" y="160" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#18333e">Clean + map</text>
+<path d="M430 145 H456" stroke="#71929a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="462" y="100" width="184" height="90" rx="11" fill="#137c78" stroke="#137c78"/>
+<text x="554" y="135" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="white">Signal extraction</text>
+<text x="554" y="160" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="white">Context + evidence</text>
+<path d="M646 145 H672" stroke="#71929a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="678" y="100" width="184" height="90" rx="11" fill="#ffffff" stroke="#cbdcda"/>
+<text x="770" y="135" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#18333e">Classification</text>
+<text x="770" y="160" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#18333e">Rules + review flag</text>
+<path d="M862 145 H888" stroke="#71929a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="894" y="100" width="184" height="90" rx="11" fill="#ffffff" stroke="#cbdcda"/>
+<text x="986" y="135" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#18333e">Analysis</text>
+<text x="986" y="160" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#18333e">Profiles + reports</text>
+<rect x="462" y="226" width="400" height="65" rx="10" fill="#e6f2ef" stroke="#b6d5cf"/><text x="662" y="251" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#18333e">Review workflow</text><text x="662" y="273" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#55717a">Priority review; feedback tool exists</text><path d="M770 190 V219" stroke="#71929a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+</svg>

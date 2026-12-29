@@ -1,0 +1,17 @@
+﻿data_status,demo_id,demo_layer,evidence,reason
+SYNTHETIC_DEMO,J001,BUILD,模型训练|损失函数|梯度优化,multiple core signals
+SYNTHETIC_DEMO,J002,INTEGRATE,模型接口|检索增强,integration signal
+SYNTHETIC_DEMO,J003,USE,AI办公工具,tool or generic signal
+SYNTHETIC_DEMO,J004,OTHER,,no supported AI signal
+SYNTHETIC_DEMO,J005,INTEGRATE,模型接口|视觉质检,integration signal
+SYNTHETIC_DEMO,J006,BUILD,模型训练|推理优化,multiple core signals
+SYNTHETIC_DEMO,J007,OTHER,,no supported AI signal
+SYNTHETIC_DEMO,J008,OTHER,,no supported AI signal
+SYNTHETIC_DEMO,J009,OTHER,,no supported AI signal
+SYNTHETIC_DEMO,J010,INTEGRATE,模型接口,integration signal
+SYNTHETIC_DEMO,J011,USE,生成式工具,tool or generic signal
+SYNTHETIC_DEMO,J012,USE,人工智能,tool or generic signal
+SYNTHETIC_DEMO,J013,REVIEW,模型训练,isolated core signal
+SYNTHETIC_DEMO,J014,REVIEW,,empty description
+SYNTHETIC_DEMO,J015,BUILD,损失函数|梯度优化,multiple core signals
+SYNTHETIC_DEMO,J016,INTEGRATE,语音识别,integration signal

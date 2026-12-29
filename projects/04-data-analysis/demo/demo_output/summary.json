@@ -1,0 +1,113 @@
+{
+  "notice": "SYNTHETIC DEMO - NOT ORIGINAL RESEARCH RESULTS",
+  "exploration": {
+    "notice": "SYNTHETIC DEMO - NOT ORIGINAL RESEARCH RESULTS",
+    "records": {
+      "jobs": 16,
+      "survey": 12,
+      "chains": 6
+    },
+    "missing_job_description": 1
+  },
+  "hotspots": {
+    "notice": "SYNTHETIC DEMO - NOT ORIGINAL RESEARCH RESULTS",
+    "layer_counts": {
+      "BUILD": 3,
+      "INTEGRATE": 4,
+      "USE": 3,
+      "OTHER": 4,
+      "REVIEW": 2
+    },
+    "term_counts": {
+      "模型训练": 3,
+      "模型接口": 3,
+      "损失函数": 2,
+      "梯度优化": 2,
+      "检索增强": 1,
+      "AI办公工具": 1,
+      "视觉质检": 1,
+      "推理优化": 1,
+      "生成式工具": 1,
+      "人工智能": 1,
+      "语音识别": 1
+    }
+  },
+  "pain_points": {
+    "notice": "SYNTHETIC DEMO - NOT ORIGINAL RESEARCH RESULTS",
+    "friction_counts": {
+      "跨区限制": 3,
+      "核验复杂": 4,
+      "信息不清": 2
+    },
+    "group_counts": {
+      "群体甲": {
+        "跨区限制": 2,
+        "核验复杂": 3,
+        "信息不清": 1
+      },
+      "群体乙": {
+        "核验复杂": 1,
+        "无": 3,
+        "信息不清": 1,
+        "跨区限制": 1
+      }
+    },
+    "caution": "Tiny toy sample; no statistical inference."
+  },
+  "opportunities": {
+    "notice": "SYNTHETIC DEMO - NOT ORIGINAL RESEARCH RESULTS",
+    "illustrative_priority": {
+      "品类A": 4.25,
+      "品类B": 4.0,
+      "品类C": 2.75
+    },
+    "caution": "Illustrative equal-weight index only; not policy ROI."
+  },
+  "scenario_scan": {
+    "notice": "SYNTHETIC DEMO - NOT ORIGINAL RESEARCH RESULTS",
+    "channels": [
+      {
+        "channel": "运输",
+        "stage": "即时",
+        "baseline_demo": 0.24,
+        "stress_demo": 0.36
+      },
+      {
+        "channel": "包装",
+        "stage": "传导中",
+        "baseline_demo": 0.196,
+        "stress_demo": 0.294
+      },
+      {
+        "channel": "纺织",
+        "stage": "传导中",
+        "baseline_demo": 0.18,
+        "stress_demo": 0.27
+      },
+      {
+        "channel": "食品",
+        "stage": "待观察",
+        "baseline_demo": 0.24,
+        "stress_demo": 0.36
+      },
+      {
+        "channel": "工业能源",
+        "stage": "传导中",
+        "baseline_demo": 0.105,
+        "stress_demo": 0.158
+      },
+      {
+        "channel": "居民能源",
+        "stage": "待观察",
+        "baseline_demo": 0.048,
+        "stress_demo": 0.072
+      }
+    ],
+    "caution": "Arbitrary stress units; no forecast or probabilities."
+  },
+  "fixture_check": {
+    "notice": "SYNTHETIC DEMO - NOT ORIGINAL RESEARCH RESULTS",
+    "fixture_cases_passed": 16,
+    "caution": "Hand-authored fixtures; not out-of-sample accuracy."
+  }
+}
