@@ -1,0 +1,26 @@
+﻿Source,Configuration,Metric,Numerator,Denominator,Historical value,Protocol / caveat
+D7,B1 adapter disabled,JSON parser pass,3,50,6.0%,single excerpt 2200 chars; historical parser
+D7,A1 seed42,JSON parser pass,39,50,78.0%,same 50 excerpts; historical parser
+D13,A1 seed123,JSON parser pass,37,50,74.0%,"3000-char limit; parser differs from D7; reference fallback if source missing, activation unknown"
+D13,A1 seed456,JSON parser pass,36,50,72.0%,"3000-char limit; parser differs from D7; reference fallback if source missing, activation unknown"
+D7+D13,Historical three-run summary,JSON parser pass,,,74.7% ± 3.1pp,arithmetic mean ± sample SD; not strict matched protocol
+D5-D6,Full seed42,Trainable parameters,20185088,7635801600,0.2643%,951 train examples; 357 steps; fp16
+D13,Nominal n=100,JSON parser pass,0,50,0%,learning curve exploratory
+D13,Nominal n=300,JSON parser pass,1,50,2%,learning curve exploratory
+D13,Nominal n=600,JSON parser pass,15,50,30%,learning curve exploratory
+D7,Nominal n=1002,JSON parser pass,39,50,78%,D7 endpoint; protocol differs
+D9,A1 valid subset,Copy rate,,39,0.6531,Lock1; no fact ledger
+D9,A1 valid subset,Scale mismatch,,39,0.3417,Lock1; mismatch proxy
+D9,A1 valid subset,Hallucination proxy,,39,0.0052,Lock1; not human fact error
+D9,A1 valid subset,NAR,,39,0.3061,Lock1
+D9,B1 valid subset,NAR,,3,0.3655,very small selected subset
+D11,A1,NAR,,,0.2860,cross-model protocol
+D11,B3,NAR,,,0.8828,cross-model protocol
+D11,B3-Pipeline,NAR,,,0.8751,cross-model protocol
+D11,A1 20 samples,Loose numeric match,137,442,31.0%,±5% matching proxy; not gold accuracy
+D16,Risk rule coverage,Rule classified,508,515,98.6%,LLM forced single-label pool
+D16,Rule vs LLM,Agreement,277,508,54.5%,Cohen kappa 0.403; not accuracy
+D18,Full report prototype,Chunk JSON pass,37,306,12.1%,5 documents; not document rate
+D19,Full report prototype,Chunk JSON pass,174,306,56.9%,5 documents; input budget changed
+D19,Lock2,Extracted numbers,0,,N/A,empty denominator; reported 1.0 invalid
+D19,Full report prototype,ROUGE-L,,5,0.0142,jieba; n=5 only

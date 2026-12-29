@@ -1,0 +1,28 @@
+Recorded-result arithmetic check (no model execution)
+
+Training
+Trainable parameters: 20,185,088/7,635,801,600 = 0.2643%
+Saved log points: 35; first/last loss: 1.6766/1.2627
+
+Historical parser pass rates (not fact accuracy)
+D7 B1 adapter disabled: 3/50 = 6.0%; Wilson 95% [2.1, 16.2]%
+D7 A1 seed42: 39/50 = 78.0%; Wilson 95% [64.8, 87.2]%
+D13 A1 seed123: 37/50 = 74.0%; Wilson 95% [60.4, 84.1]%
+D13 A1 seed456: 36/50 = 72.0%; Wilson 95% [58.3, 82.5]%
+D7 difference: 72.0 pp
+Three historical runs: mean 74.7%, sample SD 3.1 pp (protocols differ)
+
+Saved synthetic parser fixture results (not a new parser run)
+Fixtures: 7; passed: 6; passed with zero non-null fields: 3
+
+D15 unit conversion (amount equivalence only)
+749797.61 ten-thousand RMB = 74.979761 hundred-million RMB; rounded 74.98; difference 2.39 ten-thousand RMB
+
+D19 historical M4 records
+Reports: 5; parsed: 174/306 = 56.9%; failed: 132
+normal: 107/172 = 62.2%
+other: 67/134 = 50.0%
+M4 time: 173.0 min; approx 33.9 s/chunk (not end-to-end latency)
+Lock2: zero extracted numbers; numerical match rate N/A, not 100%.
+
+Checks passed. Source authenticity and model quality require separate evidence.

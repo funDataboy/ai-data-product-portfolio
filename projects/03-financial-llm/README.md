@@ -1,78 +1,42 @@
-# Financial LLM Adaptation & Annual Report Factual Fidelity Evaluation
+# 金融大模型领域适配与年报事实保真评测
 
-**金融大模型领域适配与年报事实保真评测**
+本科毕业研究 · 优秀毕业论文
 
-## 1. Research Overview
+我以 A 股年报为研究对象，用 Qwen2.5-7B-Instruct 开展 LoRA 监督微调，研究如何将长篇披露转化为经营、财务、风险、前瞻与重大事项五维摘要，并核验其中的金融数字。研究覆盖监督数据、模型训练、对照实验、数字评测和完整年报工作流。
 
-针对上市公司年报篇幅长、关键信息分散，以及大模型生成摘要可能出现信息遗漏、数值失真和结构不稳定等问题，开展金融领域大模型适配与结构化摘要评测研究。
+**[阅读18页研究作品集](portfolio.pdf)** · [完整研究案例](case-study.md) · [实验记录讲解](evidence-walkthrough.md)
 
-## 2. Research Questions
+## 主要结果
 
-* How to process long financial documents?
-* How to preserve critical financial information?
-* How to improve structured summarization?
-* How to evaluate numerical factual consistency?
-* How to assess structured output reliability?
+| 实验 | 结果 | 指标口径 |
+|---|---|---|
+| D5–D6 训练 | 20,185,088 个可训练参数（0.2643%） | A10 24GB；951条训练样本，357步 |
+| D7 同基座对照 | 3/50 → 39/50（6% → 78%） | 同批年报截取文本的历史解析通过率 |
+| D11 跨模型评测 | NAR 0.286 / 0.883 | 7B LoRA / 671B 零样本，数字匹配代理 |
+| D16 风险标签 | 277/508 一致；κ=0.403 | 规则与LLM的一致性，非分类准确率 |
+| D19 完整年报 | 174/306（56.9%） | 5份年报的分块解析通过率 |
 
-## 3. Methodology
+![Historical training loss and learning rate](assets/v2-training.png)
 
-主要研究方向：
+## 三个值得展开的研究问题
 
-* Financial Document Processing
-* Domain Adaptation
-* LoRA Fine-Tuning
-* Section-Aware Chunking
-* Structured Summarization
-* Baseline Comparison
-* Multi-Seed Experiments
-* Ablation Studies
+**为什么微调改善了格式，却没有解决数字保真？** 我用同基座 adapter 开关对照观察任务适配，再用跨模型 NAR 分析数字能力差距。A10 训练中的 OOM 也迫使我在序列长度与显存之间取舍。详见[模型训练与实验设计](case-study.md)第04–07、11–12节。
 
-## 4. Evaluation Framework
+**怎样判断金融评估器是否可靠？** 复盘发现，历史解析器可以接受空对象；74.98亿元与749797.61万元符合单位换算，却被误判；聚合后无可提取数字时，Lock2返回了1.0。这些问题需要从评估器、分母和财务语义入手。见[错误样本复盘](sample-review.md)。
 
-重点关注：
+**长文档任务怎样判断完成？** 我将任务拆为解析、分块、事实账本、生成、后处理、聚合和校验。D19复用阶段缓存，最终五维齐全但没有可供Lock2核验的数字。固定工作流的执行结束不代表业务验收通过。见[架构与执行可靠性](architecture.md)。
 
-| Dimension          | Evaluation Focus |
-| ------------------ | ---------------- |
-| Content Coverage   | 关键信息覆盖           |
-| Factual Fidelity   | 事实与数值保真          |
-| Structure Validity | JSON结构合法性        |
-| Output Consistency | 输出稳定性            |
-| Risk Information   | 风险信息保留           |
+![Eight-module workflow](assets/v2-pipeline-flow.png)
 
-特别区分结构合法率与事实准确率，避免将不同评价指标混用。
+## 阅读索引
 
-## 5. Experimental Evidence
+| 我想了解 | 材料 | PDF页码 |
+|---|---|---|
+| 研究全貌 | [研究案例](case-study.md) / [摘要](abstract.md) | 1–18 |
+| 金融业务、数据契约、验收 | [产品设计](product-design.md) | 2–4、10、14、17 |
+| 模型选型、任务编排、失败处理 | [架构说明](architecture.md) | 5–9、16–17 |
+| 数据科学、统计与指标 | [实验与评测证据](evidence-summary.md) | 4、7、10–16 |
+| 典型错误与财务复核 | [样本复盘](sample-review.md) | 8、13、15–16 |
+| 不依赖GPU的记录讲解 | [实验记录讲解](evidence-walkthrough.md) / [汇总核算](verification/README.md) | 7、11、13、16 |
 
-后续整理：
-
-* Dataset Documentation
-* Experimental Configuration
-* Baseline Results
-* Multi-Seed Results
-* Ablation Results
-* Error Analysis
-* Evaluation Visualizations
-
-所有实验数字以原始论文、实验表格及可复现结果为依据。
-
-## 6. Reproducibility & Limitations
-
-明确区分：
-
-* 原始论文记录的结果
-* 已取得实验材料支持的结果
-* 已独立复现的结果
-* 尚未复现的实验
-* 研究方法及实验边界
-
-不虚构训练代码、模型运行记录或复现实验。
-
-## 7. Privacy & Data Protection
-
-不未经授权公开原始金融数据、完整论文、第三方数据集及私人实验环境。
-
----
-
-**Category:** Financial AI / LLM Adaptation / Model Evaluation
-
-**Documentation Status:** Initial Research Documentation
+本研究是年报辅助阅读原型。历史实验、离线复核和后续设计分别标注；完整模型、原始数据和训练工程不随本展示分发。

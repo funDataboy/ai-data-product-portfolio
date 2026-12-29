@@ -1,0 +1,10 @@
+fixture,synthetic_input,historical_parser_status,non_null_fields
+Empty object,{},PASS,0
+Unknown key,"{""其他"":""没有相关信息""}",PASS,0
+Short value,"{""经营概况"":""营收增长""}",PASS,0
+Single field,"{""经营概况"":""公司营收稳步增长""}",PASS,1
+Markdown wrapper,"```json
+{""经营概况"":""公司营收稳步增长""}
+```",PASS,1
+Broken JSON,"{""经营概况"":",FAIL,0
+Five keys,"{""经营概况"":""公司营收稳步增长"",""风险画像"":null,""财务状况"":null,""前瞻展望"":null,""重大事项"":null}",PASS,1
