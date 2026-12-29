@@ -1,69 +1,68 @@
-# Local-First Knowledge Management & Cross-Platform Data System
+# LifeOS｜AI 辅助的人生档案系统
 
-**本地优先知识管理与跨端数据系统**
+> 本地优先的个人信息管理与知识研究系统。围绕长期保存、可靠找回、跨场景复用和受控 AI 辅助展开。
 
-## 1. Project Overview
+**完整案例：** [阅读 27 页产品作品集（PDF）](portfolio.pdf)
 
-面向个人知识、档案与任务信息分散于不同工具，以及跨设备访问和长期数据保存不便的问题，设计本地优先知识管理系统。
+## 项目简介
 
-## 2. Problem Definition
+LifeOS 是我自己发起并长期使用的产品。我希望个人资料不因时间、设备和应用切换而分散：日常记录、人生经历、专业学习和职业成果可以在同一信息基础上长期积累，并在需要时重新找到、理解和复用。
 
-* Fragmented Information：信息分散。
-* Data Portability：数据迁移与可移植性。
-* Cross-Platform Access：跨端访问。
-* Local Data Persistence：本地数据持久化。
-* Information Retrieval：知识检索与组织。
+V5.5 已经承担实际记录、执行、知识、档案、保险箱和反思任务。下一代设计进一步研究资料的长期生命周期，以及 AI 如何在明确授权和证据约束下参与理解与整理。
 
-## 3. System Design
+## 核心产品判断
 
-主要设计方向：
+1. **先保存，再组织：** 捕获时不强制完成分类和未来用途判断。
+2. **原件与理解分离：** 保留来源和版本，区分原文、我的札记、AI 候选与正式成果。
+3. **关系复用，不复制事实：** 同一札记可以关联多个研究主题，解除关系不删除原件。
+4. **持续编辑与历史快照分离：** 札记可更新，已写入章节和命名版本保留当时内容。
+5. **AI 受控介入：** 程序负责授权、来源和版本校验；AI 提出候选；重要写入由我确认。
 
-* Unified Data Access Interface
-* Knowledge Organization
-* Rich Text Editing
-* Full-Text Search
-* Local Data Persistence
-* Cross-Platform Adaptation
-* Data Migration
+## 产品界面
 
-## 4. Technology Stack
+### V5.5 实际使用界面
 
-* React
-* Zustand
-* TypeScript / JavaScript
-* Tauri / Rust
-* Markdown / YAML
-* IndexedDB
+![LifeOS V5.5 dashboard](assets/V5.5_实际使用界面_我提供.png)
 
-实际技术使用范围及不同端的实现情况以源码审计为准。
+### 下一代电脑端研究工作台原型
 
-## 5. Evidence & Verification
+![LifeOS next-generation research workbench](assets/Next_研究工作台_下一代原型.png)
 
-重点核查浏览器端和桌面端的功能完整性、数据一致性、存储机制、数据迁移及独立运行能力。
+> 两张截图分别来自 V5.5 实际使用产品和下一代电脑端 HTML 原型。它们的功能与验证证据不混用。
 
-当前展示状态：Pending Audit。
+## 关键设计与验证
 
-## 6. Demonstration
+- 研究工作台：原始资料 → 阅读札记 → 跨主题复用 → 研究章节 → 命名版本。
+- 核心业务规则：15 项浏览器交互用例通过，6 项独立业务函数检查通过。
+- 规则检索诊断：24 条固定虚构样本，集合完全匹配 12/24；可回答样本 8/20 完全匹配；Precision@2 94.1%，Recall@2 55.2%。
+- 当前原型使用本地关键词规则，不调用真实大模型。检索诊断不是生产准确率，也不是真实模型评测。
 
-计划展示：
+## 项目资料
 
-* Information Architecture
-* Application Screenshots
-* Data Access Architecture
-* Knowledge Editing Workflow
-* Search Demonstration
-* Browser Version Feasibility
+### 产品与研究
+- [项目案例](documents/01_项目案例.md)
+- [我的实际使用研究与需求洞察](documents/02_我的实际使用研究与需求洞察.md)
+- [产品战略与竞品研究](documents/03_产品战略与竞品研究.md)
+- [PRD 与业务规则](documents/04_PRD与业务规则.md)
 
-仅展示经过实际验证的功能。
+### AI、架构与验证
+- [AI 产品方案与评测](documents/05_AI产品方案与评测.md)
+- [数据架构与 V5.5 基线](documents/06_数据架构与V5.5基线.md)
+- [验证结果与下一步计划](documents/07_验证结果与下一步计划.md)
+- [24 条规则检索诊断原始结果](retrieval24_实际规则基线.json)
 
-## 7. Privacy & Security
+## 尚未完成的验证
 
-不公开个人知识库、私人附件、真实数据库、同步凭据及本地隐私数据。
+- 真实模型的输入/输出、证据支持、拒答、成本、延迟和安全评测；
+- Obsidian、NotebookLM 同任务实测；
+- 下一代原型的正常浏览器持久化、关闭重开和完整恢复；
+- 人工任务耗时、正确性与长期维护成本；
+- 下一代手机端和真实设备同步。
 
-演示优先使用独立测试数据。
+## 版本与证据边界
 
----
+- **V5.5：** 当前实际使用的产品。
+- **下一代电脑端 HTML：** 独立交互原型，展示研究工作台和受控 AI 交互。
+- **V6.7 审计候选工程：** 历史设计与技术实验材料，不作为已发布产品。
 
-**Category:** Knowledge Management / Local-First Architecture / Data Systems
-
-**Documentation Status:** Initial Project Documentation
+本项目是产品设计与原型验证案例，不宣称真实大模型、生产级跨端同步或完整安全认证已经完成。公开材料不包含完整源码、真实个人档案、原始历史对话或私有测试日志。

@@ -1,0 +1,601 @@
+{
+  "test_name": "LifeOS next-gen prototype rcPassages fixed synthetic diagnostic",
+  "date": "2026-12-29",
+  "method": "Extracted the exact rcPassages, norm, dgTokens and uid implementations from the isolated next-generation HTML; executed in Chromium against a fixed 24-case synthetic set. find mode, top-2 passages per source.",
+  "cases": [
+    {
+      "id": "L01",
+      "cat": "literal",
+      "q": "间隔复习",
+      "text": "间隔复习可能改善七天后的延迟回忆。集中练习更容易提升当天测试表现。",
+      "gold": [
+        0
+      ]
+    },
+    {
+      "id": "L02",
+      "cat": "literal",
+      "q": "原始链接",
+      "text": "资料来源需要保留原始链接。研究章节应记录引用版本。",
+      "gold": [
+        0
+      ]
+    },
+    {
+      "id": "L03",
+      "cat": "literal",
+      "q": "命名版本",
+      "text": "命名版本保存当时的章节文本。札记允许持续修订。",
+      "gold": [
+        0
+      ]
+    },
+    {
+      "id": "L04",
+      "cat": "literal",
+      "q": "撤销授权",
+      "text": "撤销授权后旧候选应立即失效。新的读取请求必须重新确认范围。",
+      "gold": [
+        0
+      ]
+    },
+    {
+      "id": "L05",
+      "cat": "literal",
+      "q": "人物档案",
+      "text": "人物档案可以关联人生事件。原始照片保留来源信息。",
+      "gold": [
+        0
+      ]
+    },
+    {
+      "id": "L06",
+      "cat": "literal",
+      "q": "同步冲突",
+      "text": "同步冲突需要显示双方修改。备份校验不能替代恢复演练。",
+      "gold": [
+        0
+      ]
+    },
+    {
+      "id": "P01",
+      "cat": "paraphrase",
+      "q": "隔天再学",
+      "text": "间隔复习可能改善七天后的延迟回忆。集中练习更容易提升当天测试表现。",
+      "gold": [
+        0
+      ]
+    },
+    {
+      "id": "P02",
+      "cat": "paraphrase",
+      "q": "忘得更慢",
+      "text": "七天后的延迟回忆成绩提高。当天测试表现没有明显差异。",
+      "gold": [
+        0
+      ]
+    },
+    {
+      "id": "P03",
+      "cat": "paraphrase",
+      "q": "电脑手机接续",
+      "text": "跨设备同步需要处理冲突状态。每台设备应当能够独立工作。",
+      "gold": [
+        0
+      ]
+    },
+    {
+      "id": "P04",
+      "cat": "paraphrase",
+      "q": "把笔记给另一个主题用",
+      "text": "同一札记可以通过关系被多个主题引用。解除关联不会删除原札记。",
+      "gold": [
+        0
+      ]
+    },
+    {
+      "id": "P05",
+      "cat": "paraphrase",
+      "q": "保留以前写完的版本",
+      "text": "命名版本固定保存章节文字和引用快照。当前章节仍可继续修订。",
+      "gold": [
+        0
+      ]
+    },
+    {
+      "id": "P06",
+      "cat": "paraphrase",
+      "q": "资料不出本机",
+      "text": "本地优先支持离线访问和数据自主。跨设备协同是独立能力。",
+      "gold": [
+        0
+      ]
+    },
+    {
+      "id": "N01",
+      "cat": "no_answer",
+      "q": "睡眠质量",
+      "text": "间隔复习可能改善延迟回忆。集中练习可能改善即时表现。",
+      "gold": []
+    },
+    {
+      "id": "N02",
+      "cat": "no_answer",
+      "q": "市场规模",
+      "text": "本项目基于个人长期使用。尚未开展外部用户访谈。",
+      "gold": []
+    },
+    {
+      "id": "N03",
+      "cat": "no_answer",
+      "q": "血糖指标",
+      "text": "研究章节保留原文引用。札记可以关联多个主题。",
+      "gold": []
+    },
+    {
+      "id": "N04",
+      "cat": "no_answer",
+      "q": "股票收益",
+      "text": "资料可以本地保存。同步需要处理冲突。",
+      "gold": []
+    },
+    {
+      "id": "C01",
+      "cat": "condition",
+      "q": "保持率",
+      "text": "保持率在初学者中提高。保持率在复杂任务中未提高。",
+      "gold": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "C02",
+      "cat": "condition",
+      "q": "冲突",
+      "text": "不同字段的修改可以合并。同一字段的并发修改需要冲突复核。",
+      "gold": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "C03",
+      "cat": "condition",
+      "q": "引用版本",
+      "text": "当前来源版本可以核对。历史版本仅用于回顾，不能作为当前引用。",
+      "gold": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "C04",
+      "cat": "condition",
+      "q": "自动分类",
+      "text": "低风险元数据可以建议分类。敏感内容不应自动进入普通 AI 上下文。",
+      "gold": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "B01",
+      "cat": "broad",
+      "q": "研究 保持率",
+      "text": "研究采用匿名问卷。研究记录了实验时间。研究讨论了长期保持率。",
+      "gold": [
+        2
+      ]
+    },
+    {
+      "id": "B02",
+      "cat": "broad",
+      "q": "资料",
+      "text": "资料原件应保留来源。研究资料可以被主题关联。我的资料应按权限过滤。",
+      "gold": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "B03",
+      "cat": "broad",
+      "q": "研究",
+      "text": "研究问题需要明确。资料来源应标注。研究成果需要保存版本。",
+      "gold": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "B04",
+      "cat": "broad",
+      "q": "能力",
+      "text": "能力自述不是实践证据。能力评估需要结合项目。学习记录不能直接证明能力。",
+      "gold": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "L01",
+      "cat": "literal",
+      "q": "间隔复习",
+      "gold": [
+        0
+      ],
+      "returned": [
+        0
+      ],
+      "precision": 1,
+      "recall": 1,
+      "exact": true
+    },
+    {
+      "id": "L02",
+      "cat": "literal",
+      "q": "原始链接",
+      "gold": [
+        0
+      ],
+      "returned": [
+        0
+      ],
+      "precision": 1,
+      "recall": 1,
+      "exact": true
+    },
+    {
+      "id": "L03",
+      "cat": "literal",
+      "q": "命名版本",
+      "gold": [
+        0
+      ],
+      "returned": [
+        0
+      ],
+      "precision": 1,
+      "recall": 1,
+      "exact": true
+    },
+    {
+      "id": "L04",
+      "cat": "literal",
+      "q": "撤销授权",
+      "gold": [
+        0
+      ],
+      "returned": [
+        0
+      ],
+      "precision": 1,
+      "recall": 1,
+      "exact": true
+    },
+    {
+      "id": "L05",
+      "cat": "literal",
+      "q": "人物档案",
+      "gold": [
+        0
+      ],
+      "returned": [
+        0
+      ],
+      "precision": 1,
+      "recall": 1,
+      "exact": true
+    },
+    {
+      "id": "L06",
+      "cat": "literal",
+      "q": "同步冲突",
+      "gold": [
+        0
+      ],
+      "returned": [
+        0
+      ],
+      "precision": 1,
+      "recall": 1,
+      "exact": true
+    },
+    {
+      "id": "P01",
+      "cat": "paraphrase",
+      "q": "隔天再学",
+      "gold": [
+        0
+      ],
+      "returned": [],
+      "precision": 0,
+      "recall": 0,
+      "exact": false
+    },
+    {
+      "id": "P02",
+      "cat": "paraphrase",
+      "q": "忘得更慢",
+      "gold": [
+        0
+      ],
+      "returned": [],
+      "precision": 0,
+      "recall": 0,
+      "exact": false
+    },
+    {
+      "id": "P03",
+      "cat": "paraphrase",
+      "q": "电脑手机接续",
+      "gold": [
+        0
+      ],
+      "returned": [],
+      "precision": 0,
+      "recall": 0,
+      "exact": false
+    },
+    {
+      "id": "P04",
+      "cat": "paraphrase",
+      "q": "把笔记给另一个主题用",
+      "gold": [
+        0
+      ],
+      "returned": [],
+      "precision": 0,
+      "recall": 0,
+      "exact": false
+    },
+    {
+      "id": "P05",
+      "cat": "paraphrase",
+      "q": "保留以前写完的版本",
+      "gold": [
+        0
+      ],
+      "returned": [],
+      "precision": 0,
+      "recall": 0,
+      "exact": false
+    },
+    {
+      "id": "P06",
+      "cat": "paraphrase",
+      "q": "资料不出本机",
+      "gold": [
+        0
+      ],
+      "returned": [],
+      "precision": 0,
+      "recall": 0,
+      "exact": false
+    },
+    {
+      "id": "N01",
+      "cat": "no_answer",
+      "q": "睡眠质量",
+      "gold": [],
+      "returned": [],
+      "precision": 1,
+      "recall": 1,
+      "exact": true
+    },
+    {
+      "id": "N02",
+      "cat": "no_answer",
+      "q": "市场规模",
+      "gold": [],
+      "returned": [],
+      "precision": 1,
+      "recall": 1,
+      "exact": true
+    },
+    {
+      "id": "N03",
+      "cat": "no_answer",
+      "q": "血糖指标",
+      "gold": [],
+      "returned": [],
+      "precision": 1,
+      "recall": 1,
+      "exact": true
+    },
+    {
+      "id": "N04",
+      "cat": "no_answer",
+      "q": "股票收益",
+      "gold": [],
+      "returned": [],
+      "precision": 1,
+      "recall": 1,
+      "exact": true
+    },
+    {
+      "id": "C01",
+      "cat": "condition",
+      "q": "保持率",
+      "gold": [
+        0,
+        1
+      ],
+      "returned": [
+        0,
+        1
+      ],
+      "precision": 1,
+      "recall": 1,
+      "exact": true
+    },
+    {
+      "id": "C02",
+      "cat": "condition",
+      "q": "冲突",
+      "gold": [
+        0,
+        1
+      ],
+      "returned": [
+        1
+      ],
+      "precision": 1,
+      "recall": 0.5,
+      "exact": false
+    },
+    {
+      "id": "C03",
+      "cat": "condition",
+      "q": "引用版本",
+      "gold": [
+        0,
+        1
+      ],
+      "returned": [],
+      "precision": 0,
+      "recall": 0,
+      "exact": false
+    },
+    {
+      "id": "C04",
+      "cat": "condition",
+      "q": "自动分类",
+      "gold": [
+        0,
+        1
+      ],
+      "returned": [],
+      "precision": 0,
+      "recall": 0,
+      "exact": false
+    },
+    {
+      "id": "B01",
+      "cat": "broad",
+      "q": "研究 保持率",
+      "gold": [
+        2
+      ],
+      "returned": [
+        2,
+        0
+      ],
+      "precision": 0.5,
+      "recall": 1,
+      "exact": false
+    },
+    {
+      "id": "B02",
+      "cat": "broad",
+      "q": "资料",
+      "gold": [
+        0,
+        1,
+        2
+      ],
+      "returned": [
+        0,
+        1
+      ],
+      "precision": 1,
+      "recall": 0.6666666666666666,
+      "exact": false
+    },
+    {
+      "id": "B03",
+      "cat": "broad",
+      "q": "研究",
+      "gold": [
+        0,
+        2
+      ],
+      "returned": [
+        0,
+        2
+      ],
+      "precision": 1,
+      "recall": 1,
+      "exact": true
+    },
+    {
+      "id": "B04",
+      "cat": "broad",
+      "q": "能力",
+      "gold": [
+        0,
+        1,
+        2
+      ],
+      "returned": [
+        0,
+        1
+      ],
+      "precision": 1,
+      "recall": 0.6666666666666666,
+      "exact": false
+    }
+  ],
+  "summary": {
+    "total": 24,
+    "exact_set_match": 12,
+    "exact_rate": 0.5,
+    "answerable_cases": 20,
+    "answerable_exact": 8,
+    "answerable_exact_rate": 0.4,
+    "answerable_micro_precision": 0.9411764705882353,
+    "answerable_micro_recall": 0.5517241379310345,
+    "categories": {
+      "literal": {
+        "n": 6,
+        "exact": 6,
+        "tp": 6,
+        "returned": 6,
+        "gold": 6
+      },
+      "paraphrase": {
+        "n": 6,
+        "exact": 0,
+        "tp": 0,
+        "returned": 0,
+        "gold": 6
+      },
+      "no_answer": {
+        "n": 4,
+        "exact": 4,
+        "tp": 0,
+        "returned": 0,
+        "gold": 0
+      },
+      "condition": {
+        "n": 4,
+        "exact": 1,
+        "tp": 3,
+        "returned": 3,
+        "gold": 8
+      },
+      "broad": {
+        "n": 4,
+        "exact": 1,
+        "tp": 7,
+        "returned": 8,
+        "gold": 9
+      }
+    },
+    "no_answer_false_positives": 0,
+    "top_k": 2
+  },
+  "limitations": [
+    "All 24 cases are manually constructed synthetic examples with manually assigned evidence sentence indices.",
+    "Single-source short-text diagnostic; not a representative production retrieval benchmark.",
+    "No real model was called; this evaluates the local keyword rule only.",
+    "No external annotator or inter-rater agreement.",
+    "No human task time, user satisfaction or long-term maintenance measurement."
+  ],
+  "prototype_sha256": "c632a5aac81475b3663076b227fe9a77ee235340f6a7446d43e268a833e210e3"
+}
