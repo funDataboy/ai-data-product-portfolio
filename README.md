@@ -1,170 +1,180 @@
-AI产品设计、Agent任务编排、大模型评测、商业分析与数据科学个人作品集。
+# AI & Data Product Portfolio
 
-# AI & Data Systems Portfolio
+AI 产品设计 · Agent 系统 · 大模型研究 · 数据分析与数学建模
 
-### AI Product · Agent Systems · LLM Evaluation · Data Science
+## 关于这个仓库
 
-一个聚焦人工智能产品、Agent系统、大模型评测及数据科学的专业技术作品集。
+这里记录了我在 AI 产品设计、大模型研究、数据分析和数学建模方面的一些实践。
 
-本仓库用于展示经过筛选、脱敏和审核的项目研究、产品设计、技术方案及实验成果。
+过去的学习和项目经历中，我接触过统计分析、数据治理、产业研究、机器学习及优化建模，也尝试将这些方法应用于具体的产品和研究问题。
 
-为保护个人隐私、项目资产及相关合作方信息，本仓库不披露个人身份信息、内部业务资料及未经授权的项目内容。
+除了数据分析和建模，我还独立开展了两个个人产品项目，分别围绕长周期 Agent 任务执行和个人知识管理展开。从需求梳理、功能规划、系统设计到原型实现，我尝试通过 AI 辅助开发将自己的产品构想转化为实际的软件系统。
 
----
+我的毕业论文则主要研究金融大模型在上市公司年报处理中的领域适配、结构化摘要和事实保真问题。
 
-## 01. Featured Projects
+我建立这个仓库，希望将这些相对分散的项目整理起来，记录当时面对的问题、采用的方案、实际完成的工作，以及项目中仍然存在的不足。
 
-### Project 01 — Agent Task Orchestration & Execution Reliability
+## 项目索引
 
-**长周期Agent任务编排与执行可靠性系统**
+| 项目                   | 类型    | 主要内容               |
+| -------------------- | ----- | ------------------ |
+| 长周期Agent任务编排与执行可靠性系统 | 个人产品  | 任务编排、上下文管理、执行可靠性   |
+| 本地优先知识管理与跨端数据系统      | 个人产品  | 知识管理、跨端架构、本地数据存储   |
+| 金融大模型领域适配与年报事实保真评测   | 毕业论文  | LoRA 微调、长文本处理、模型评测 |
+| 商业数据分析与AI人才需求研究      | 数据分析  | 数据治理、职业分类、技能需求分析   |
+| 数学建模与优化决策            | 建模与研究 | 机器学习、统计分析、运筹优化     |
 
-研究长周期Agent任务执行过程中的上下文管理、任务状态持久化和执行可靠性问题。
+## 01. 长周期Agent任务编排与执行可靠性系统
 
-主要技术方向：
+*Long-Horizon Agent Task Orchestration & Execution Reliability System*
 
-* Task Planning & Orchestration
-* Context Management
-* State Persistence
-* Session Identity Anchoring
-* Execution Validation
-* Failure Recovery
+### 项目背景
 
-展示重点：系统架构、任务生命周期、执行状态管理及可靠性设计。
+当大模型被用于处理需要多轮对话、持续推进的复杂任务时，仅依赖单次会话往往难以完整管理整个项目。
 
----
+随着任务不断推进，历史上下文、执行进度和已经作出的决策可能分散在不同会话中。任务中断后，如何恢复原有状态、避免重复执行，以及判断任务是否真正完成，都是需要解决的问题。
 
-### Project 02 — Local-First Knowledge Management System
+我围绕这些问题设计了一套长周期 Agent 任务编排系统，并通过 AI 辅助开发实现了本地产品原型。
 
-**本地优先知识管理与跨端数据系统**
+### 我做了什么
 
-探索个人知识管理系统中的数据组织、跨端访问、本地存储及信息检索问题。
+* 梳理长周期任务从目标设定、任务拆解到执行验收的完整流程。
+* 设计任务状态管理、上下文交接及持久化机制。
+* 研究跨会话执行过程中的会话身份识别、页面状态校验和任务完成条件。
+* 围绕任务中断、执行异常及重复操作设计相应的处理机制。
+* 结合 Python、Playwright 和 SQLite 开展系统原型开发。
 
-主要技术方向：
+这个项目中，我关注的重点是如何管理一个持续推进的任务，以及如何判断 Agent 的执行结果是否符合预期。
 
-* Local-First Architecture
-* Unified Data Access
-* Markdown / YAML
-* IndexedDB
-* Rich Text Editing
-* Full-Text Search
+目前已有本地原型，各项功能的实际运行情况将在项目文档中分别说明。
 
-展示重点：信息架构、数据访问机制、跨端设计及本地数据管理。
+## 02. 本地优先知识管理与跨端数据系统
 
----
+*Local-First Knowledge Management & Cross-Platform Data System*
 
-### Project 03 — Financial LLM Adaptation & Evaluation
+### 项目背景
 
-**金融大模型领域适配与年报事实保真评测**
+个人知识管理涉及的不只是笔记记录，还包括文档、档案、任务及不同类型信息之间的组织关系。
 
-研究金融长文本场景下的大模型领域适配、结构化摘要及事实保真问题。
+在设计这个项目时，我希望将这些信息放在相对统一的系统中管理，同时兼顾数据的长期保存、检索、迁移和跨端访问。
 
-主要技术方向：
+因此，我尝试采用本地优先的产品设计思路，构建同时面向桌面端和浏览器端的知识管理系统。
 
-* Domain Adaptation
-* LoRA Fine-Tuning
-* Document Chunking
-* Structured Summarization
-* Factual Consistency
-* JSON Output Evaluation
+### 我做了什么
 
-展示重点：研究方法、实验设计、评测指标、消融分析及错误案例。
+* 设计知识条目、任务及档案等信息的组织方式。
+* 规划知识编辑、分类管理、全文检索等主要功能。
+* 使用 React 和 Zustand 开展前端原型开发，并结合 Tauri / Rust 构建桌面端。
+* 围绕桌面端与浏览器端不同的存储环境，设计统一的数据访问接口。
+* 研究 Markdown、YAML、IndexedDB 等数据组织与存储方式，以及数据迁移和备份机制。
 
----
+这是一个以个人信息管理需求为出发点的产品实践。
 
-## 02. Data Analytics & Applied Research
+除了功能和界面设计，我也需要考虑数据存储方式、不同运行环境之间的差异，以及产品后续维护的问题。
 
-### Project 04 — Data Analytics & Business Intelligence
+目前项目以本地原型为主，浏览器独立演示版本及相关功能的验证情况将另行整理。
 
-**数据分析与商业智能**
+## 03. 金融大模型领域适配与年报事实保真评测
 
-关注数据治理、招聘市场分析、技能需求识别、统计分析及业务洞察。
+*Financial LLM Adaptation & Annual Report Factual Fidelity Evaluation*
 
-主要研究方向：
+### 研究背景
 
-* Data Cleaning & Quality Management
-* SQL Analytics
-* Text Mining
-* Skill Taxonomy
-* Statistical Analysis
-* Business Intelligence
+这是我的毕业论文研究方向。
 
-### Project 05 — Mathematical Modeling & Optimization
+上市公司年报通常包含大量财务数据、经营信息及风险描述。使用大模型处理这类长文档时，除了文本长度和信息覆盖问题，还需要考虑生成内容中的数字、事实及结构是否可靠。
 
-**数学建模与优化决策**
+我主要研究如何通过金融领域数据构建、模型微调和文档处理方法，改善大模型在年报结构化摘要任务中的表现。
 
-关注复杂业务问题的数学建模、预测分析及约束优化。
+### 研究内容
 
-主要研究方向：
+* 基于金融年报样本开展数据处理与蒸馏标注。
+* 使用 Qwen2.5-7B 开展 LoRA 领域适配实验。
+* 研究章节感知分块方法，改善长文档处理过程中的信息覆盖。
+* 设计结构化摘要任务，关注经营信息、财务信息及风险内容的保留。
+* 通过基线对照、多随机种子实验及消融实验分析不同方法的影响。
+* 研究结构合法性、内容覆盖及数字事实保真等评价问题。
 
-* Statistical Modeling
-* Machine Learning
-* Operations Research
-* Mixed Integer Linear Programming
-* Decision Optimization
+### 部分实验结果
 
----
+根据原论文记录，在相应实验设置下，单块摘要的 JSON 合法率由基线的 6.0% 提升至 74.7%。
 
-## 03. Technical Domains
+这一指标反映的是模型输出满足 JSON 结构要求的情况，不能直接用于衡量摘要的事实准确率。
 
-| Domain           | Focus                                    |
-| ---------------- | ---------------------------------------- |
-| AI Product       | Product Design & Requirement Analysis    |
-| Agent Systems    | Orchestration & Execution Reliability    |
-| LLM Evaluation   | Factual Fidelity & Output Evaluation     |
-| Data Engineering | Data Processing & Quality Management     |
-| Data Analytics   | SQL & Statistical Analysis               |
-| Data Science     | Machine Learning & Modeling              |
-| Optimization     | Mathematical Modeling & Decision Science |
+在后续整理中，我会结合原始论文及实验材料，进一步说明数据划分、实验配置、评价指标和结果的适用范围。
 
----
+## 04. 商业数据分析与AI人才需求研究
 
-## 04. Evidence & Verification
+*Business Analytics & AI Talent Demand Research*
 
-本作品集遵循可核验、可追溯的成果展示原则。
+这一部分主要整理我在数据治理、统计研究、AI 产业分析及招聘市场研究方面的实践。
 
-项目材料将明确区分：
+### AI 产品数据分析
 
-* Implemented：已有实现
-* Runtime Verified：已实际运行验证
-* Offline Verified：已离线验证
-* Design Only：仅有设计方案
-* Not Verified：尚未验证
+我参与过 AI 产品用户行为数据的清洗和标准化工作，也协同设计人员开展过 Agent 能力信息的结构化整理。
 
-同时区分个人贡献、团队成果、实验观察与模拟案例。
+在相关工作中，我关注如何将原始使用记录转化为可以用于产品分析的数据，以及如何通过调用情况、使用时长和功能信息理解产品需求。
 
-未经过验证的功能和指标，不作为已完成成果展示。
+### 招聘市场与AI技能需求
 
----
+我曾参与跨年度招聘数据的整理与研究，涉及不同版本职业分类标准的统一、招聘文本治理及 AI 技能分类。
 
-## 05. Privacy & Data Protection
+在统一数据口径后，我从职业、行业、企业、地域和时间等维度开展 AI 技能需求分析，关注核心 AI 技术与 AI 工具应用需求的变化。
 
-本仓库坚持最小化信息披露原则。
+### 居民消费与统计研究
 
-* 不公开个人身份及联系方式。
-* 不公开企业内部数据和未经授权的研究材料。
-* 不公开私人数据库、凭据及运行日志。
-* 演示数据优先采用公开数据或合成数据。
-* 截图、文档及代码经过敏感信息审查。
-* 不将完整开发环境和原始项目档案直接公开。
+我参与过居民消费调查数据处理及分层研究，围绕资产、收入、负债和保障等维度开展统计分析，研究不同居民群体的消费条件与需求差异。
 
----
+### AI 产业研究
 
-## 06. Project Documentation
+我参与过 AI 创新应用项目的分类整理，从行业、技术路线和商业化成熟度等角度分析 AI 技术的应用情况，并参与相关专题研究。
 
-项目材料将根据实际审查和整理进度逐步更新。
+涉及企业及研究机构的工作，本仓库仅整理允许公开的研究方法和脱敏案例，不上传原始业务数据及内部报告。
 
-每个项目独立提供：
+## 05. 数学建模与优化决策
 
-* Project Overview
-* Problem Definition
-* System Architecture
-* Technical Approach
-* Evidence & Results
-* Limitations
-* Demonstration Materials
+*Mathematical Modeling & Decision Optimization*
 
-本仓库为经过筛选的专业作品展示，不代表完整源代码、完整开发历史或全部原始研究资料。
+在学习和参加数学建模竞赛的过程中，我接触过数据采集、统计分析、机器学习预测及运筹优化等不同类型的问题。
 
----
+这一部分主要整理以下项目。
 
-*Selected work in AI products, intelligent systems, data analytics and applied research.*
+### 农作物种植策略优化
+
+围绕多年度农业种植安排及资源配置问题，使用 Python 和混合整数线性规划开展建模。
+
+研究中考虑了作物连续种植限制、豆类作物相关约束及经营风险等因素。
+
+### 奥运奖牌预测
+
+围绕历史奖牌数据开展探索性分析、统计建模及机器学习预测，研究不同模型在奖牌数量预测问题中的适用性。
+
+### 区域产业链与供应链研究
+
+参与企业数据采集及产业链研究，使用 Python、Scrapy 和 Selenium 等工具处理相关数据，并参与产业链图谱分析流程设计。
+
+后续将结合原始竞赛论文和研究材料，整理各项目的模型假设、分析过程、实验结果及个人贡献。
+
+## 使用过的方法与工具
+
+| 方向       | 方法与工具                           |
+| -------- | ------------------------------- |
+| 数据处理与分析  | Python、SQL、Pandas、Excel、Stata   |
+| 统计与机器学习  | 探索性数据分析、回归分析、随机森林、Scikit-learn  |
+| 数学建模     | 混合整数线性规划、约束优化                   |
+| 大模型研究    | LoRA、领域适配、数据蒸馏、结构化生成、模型评测       |
+| Agent 系统 | Python、Playwright、SQLite、任务状态管理 |
+| 产品原型     | React、Zustand、Tauri、Rust        |
+| 数据存储     | SQLite、IndexedDB、Markdown、YAML  |
+
+## 关于项目材料
+
+我会在各项目目录中逐步补充案例说明、架构图、研究图表、实际运行截图及演示视频。
+
+两个个人产品项目采用 AI 辅助开发方式。我主要围绕需求分析、产品设计、系统方案、原型实现及迭代验证开展工作。
+
+对于已经实现的功能、经过测试的功能和仍处于设计阶段的功能，我会在具体项目中分别说明。研究项目中的实验结果也将注明其来源和适用范围。
+
+目前本仓库主要用于作品展示，不包含完整开发环境，也不代表相关产品已经对外部署。
+
+涉及个人数据、企业内部资料、第三方研究材料及未经授权的源码，不在本仓库的公开范围内。
