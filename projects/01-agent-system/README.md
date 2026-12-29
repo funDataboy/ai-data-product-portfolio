@@ -1,108 +1,39 @@
-# Long-Horizon Agent Task Orchestration & Execution Reliability System
+# 长周期Agent任务编排与执行可靠性系统
 
-**长周期Agent任务编排与执行可靠性系统**
+面向复杂研究的 Agent 系统设计｜目标驱动、状态连续性、执行治理与可信交付
 
-> A system-oriented project exploring reliable execution, persistent context and task orchestration for long-running AI agents.
+我的研究工作涉及工业 AI、产教融合和消费群体研究。复杂研究需要在多个任务、证据与会话之间持续推进。我把项目而不是一次对话作为工作单位，围绕目标、完成定义、计划版本、证据上下文、人工决策和异常恢复设计 Agent 项目工作台，并将模型的候选行动与确定性状态治理分开。
 
-## 1. Project Overview
+![研究项目工作台（实际测试界面局部）](assets/01-overview.png)
 
-长周期Agent任务在跨会话执行过程中，容易出现上下文断裂、任务状态丢失、错误重试及重复操作等问题。
+## 我解决的问题
 
-本项目围绕这些问题，探索一套面向长周期任务的Agent编排与执行可靠性机制。
+一次研究不是一次问答。研究方向可能调整，证据可能不足，执行可能中断，模型给出的结果也未必符合完成定义。我关注的是怎样让任务持续推进，同时让每次行动、阶段结论和最终交付都可以追溯。
 
-核心目标是让任务能够被结构化管理，使执行状态具备持续性，并通过执行校验与异常处理提升任务管理的可靠性。
+我的设计将项目级规划与任务级行动分开：模型提出候选行动，宿主负责状态、权限、预算和验收。Planning、Context、Memory、Runtime 和 Evaluation 围绕同一项目目标协作，而不是彼此独立的功能。
 
-## 2. Problem Definition
+## 我的设计与实现
 
-主要关注以下问题：
+| 机制 | 我关注的设计问题 | 已有验证 |
+|---|---|---|
+| Planning / Progress | 何时拆解、继续、返工或重规划 | 计划版本、审批、依赖与已开始任务保护 |
+| Context / Memory | 如何保留最小充分输入与可信知识 | 轮次冻结、证据定位、预算、交接、已验收记忆 |
+| Runtime / Reliability | 如何区分未知结果、失败与业务完成 | 事务、轮次、租约、预算预留、命令及回执去重 |
+| Evaluation | 如何判断候选成果是否值得接受 | 独立规则验收、引用与摘要检查、反例与返工 |
 
-* Context Discontinuity：跨会话上下文断裂。
-* State Loss：任务进度及执行状态丢失。
-* Duplicate Execution：重复执行与重复操作。
-* Session Mismatch：执行会话与预期任务不匹配。
-* Execution Uncertainty：任务完成状态缺乏有效验证。
-* Failure Recovery：异常中断后的恢复与续跑。
+## 展示入口
 
-## 3. System Design
+- [PDF 作品集（14 页）](portfolio.pdf)：Agent 架构、源码机制、实际运行轨迹与验证设计。
+- [约 71 秒演示视频](assets/demo.mp4)：真实测试录屏节选与实际截图组合，带说明字幕，无配音。
+- [完整产品案例](case-study.md) · [产品设计说明](product-design.md)
+- [架构与状态流程](architecture.md) · [技术设计与验证](architecture-and-evidence.md)
+- [功能证据与测试口径](evidence-summary.md) · [截图及图表索引](assets/README.md)
+- [设计伪代码](selected-code/design-pseudocode.md)
 
-项目重点涉及以下设计模块：
+## 我的贡献与验证范围
 
-| Module               | Responsibility |
-| -------------------- | -------------- |
-| Task Planning        | 任务拆解与目标管理      |
-| Context Management   | 上下文整理与交接       |
-| State Persistence    | 任务状态持久化        |
-| Session Anchoring    | 会话身份锚定         |
-| Execution Validation | 页面及任务状态校验      |
-| Completion Checking  | 完成条件检查         |
-| Failure Recovery     | 异常恢复机制         |
+我提出业务方向、隐私要求、产品架构取舍及迭代优先级，推动专业研究方法和可靠性机制的建设；实现、测试与文档采用 AI 辅助开发。历史系统曾部署使用（本人经历）。本作品的可复核证据来自本地 Python/FastAPI/SQLite 工程、源码、测试与运行记录。
 
-以上为项目设计范围，具体实现及运行验证状态以源码审查和测试记录为准。
+2026-12-29 复核：32 项回归通过，三类研究各有标准与深化路径（6 条合成闭环），45 份归档成果的字节数与 SHA-256 一致；一次工业 AI 深化演示完成 8/8 工作单元、40 条事实，投影重放一致。五项反例实验亦已重新复现。
 
-## 4. Technology Stack
-
-* Python
-* Playwright
-* SQLite
-* AI-assisted Development
-
-技术栈及其在各模块中的实际使用情况，将在完成源码审查后进一步说明。
-
-## 5. Evidence & Verification
-
-项目展示遵循实现与验证分离的原则。
-
-| Capability                 | Verification Status |
-| -------------------------- | ------------------- |
-| Task Decomposition         | Pending Audit       |
-| Context Handoff            | Pending Audit       |
-| State Persistence          | Pending Audit       |
-| Session Identity Anchoring | Pending Audit       |
-| Page State Validation      | Pending Audit       |
-| Completion Verification    | Pending Audit       |
-| Failure Recovery           | Pending Audit       |
-
-Pending Audit 表示尚未完成本作品集阶段的独立证据核验，不代表功能不存在。
-
-## 6. Demonstration
-
-计划整理以下展示材料：
-
-* System Architecture
-* Task Lifecycle Diagram
-* Context Handoff Flow
-* Execution State Diagram
-* Verified Runtime Screenshots
-* Local Demonstration Video
-
-演示材料只展示经过实际验证的功能，不使用虚构的运行结果。
-
-## 7. Project Limitations
-
-本项目的展示将明确区分：
-
-* 已实现功能
-* 已离线验证功能
-* 已真实运行验证功能
-* 设计中功能
-* 尚未验证功能
-
-不将代码规模、架构设计或模拟运行视为实际运行成果。
-
-## 8. Privacy & Security
-
-本项目公开展示不包含：
-
-* 真实浏览器会话及Cookie
-* API Keys、Tokens及账号凭据
-* 个人数据库与本地运行日志
-* 私人文件路径及个人身份信息
-* 未经授权的第三方数据
-
-完整开发资料与原始运行环境不属于本公开展示仓库的内容。
-
----
-
-**Project Category:** AI Agent Systems / Task Orchestration / Execution Reliability
-
-**Documentation Status:** Initial Project Documentation
+**验证边界：** 本地测试使用合成资料和模拟执行器。模型驱动自主行动、真实工具执行、真实多 Agent 协作和业务效果尚未在当前工程验证。目标协议、独立语义评审与后续评估为设计。演示视频含四倍慢放片段，不是性能计时。无需账号阅读本目录；完整后端仅在本机面试展示，不作为公网服务。
